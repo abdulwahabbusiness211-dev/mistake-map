@@ -1,35 +1,10 @@
 {% extends "base.html" %}
 {% block title %}{{ subject|capitalize }} · {{ topic_name }} · MistakeMap{% endblock %}
 {% block content %}
-<section class="page-intro">
-  <p class="eyebrow"><span class="eyebrow-dot"></span> TOPIC MISCONCEPTION MAP</p>
-  <div class="card-meta"><span class="subject-tag subject-{{ subject }}">{{ subject }}</span></div>
-  <h1>{{ subject|capitalize }} <span>· {{ topic_name }}</span></h1>
-  <p class="hero-copy">{{ mistakes|length }} submission{% if mistakes|length != 1 %}s{% endif %} from students sharing what can go wrong — and what the correct answer is.</p>
-</section>
-<section class="section-block">
-  <div class="section-heading"><div><p class="eyebrow">EXACT NORMALIZED MATCHES</p><h2>Top 5 wrong answers</h2></div></div>
-  {% if top_answers %}
-    <ol class="top-answer-list">
-      {% for answer in top_answers %}
-        <li class="top-answer-item"><span class="rank-number">{{ loop.index }}</span><span class="top-answer-text">{{ answer.display_answer }}</span><span class="answer-count">{{ answer.answer_count }}×</span></li>
-      {% endfor %}
-    </ol>
-  {% else %}<p class="muted-copy">No grouped answers yet.</p>{% endif %}
-</section>
-<section class="section-block">
-  <div class="section-heading"><div><p class="eyebrow">EVERY SUBMISSION</p><h2>All mistakes</h2></div><span class="count-pill">{{ mistakes|length }} total</span></div>
-  <div class="mistake-list">
-    {% for mistake in mistakes %}
-      <article class="mistake-card">
-        <h3>{{ mistake.question_text }}</h3>
-        <div class="answer-grid">
-          <div class="answer wrong"><span class="answer-label">COMMON WRONG ANSWER</span><p>{{ mistake.wrong_answer }}</p></div>
-          <div class="answer correct"><span class="answer-label">CORRECT ANSWER</span><p>{{ mistake.correct_answer }}</p></div>
-        </div>
-        {% if mistake.reasoning %}<p class="reasoning-copy"><strong>Possible reasoning:</strong> {{ mistake.reasoning }}</p>{% endif %}
-      </article>
-    {% endfor %}
-  </div>
-</section>
+<section class="page-intro topic-sticky"><p class="eyebrow"><span class="eyebrow-dot"></span> TOPIC MISCONCEPTION MAP</p><div class="card-meta"><span class="subject-tag subject-{{ subject }}">{{ subject }}</span></div><h1>{{ subject|capitalize }} <span>· {{ topic_name }}</span></h1><p class="hero-copy">{{ mistakes|length }} submission{% if mistakes|length != 1 %}s{% endif %} from students sharing what can go wrong — and what the correct answer is.</p></section>
+<section class="section-block"><div class="section-heading"><div><p class="eyebrow">EXACT NORMALIZED MATCHES</p><h2>Top 5 wrong answers</h2></div></div>
+{% if top_answers %}<ol class="top-answer-list">{% for answer in top_answers %}<li class="top-answer-item"><span class="rank-number">{{ loop.index }}</span><span class="top-answer-text">{{ answer.display_answer }}</span><span class="answer-count"><span data-count="{{ answer.answer_count }}">0</span>×</span></li>{% endfor %}</ol>{% else %}<p class="muted-copy">No grouped answers yet.</p>{% endif %}</section>
+<section class="section-block"><div class="section-heading"><div><p class="eyebrow">EVERY SUBMISSION</p><h2>All mistakes</h2></div><span class="count-pill">{{ mistakes|length }} total</span></div><div class="mistake-list">
+{% for mistake in mistakes %}<article class="mistake-card"><h3>{{ mistake.question_text }}</h3><div class="answer-grid"><div class="answer wrong"><span class="answer-label">✗ COMMON WRONG ANSWER</span><p>{{ mistake.wrong_answer }}</p></div><div class="answer correct"><span class="answer-label">✓ CORRECT ANSWER</span><p>{{ mistake.correct_answer }}</p></div></div>{% if mistake.reasoning %}<p class="reasoning-copy"><strong>Possible reasoning:</strong> {{ mistake.reasoning }}</p>{% endif %}</article>{% endfor %}
+</div></section>
 {% endblock %}

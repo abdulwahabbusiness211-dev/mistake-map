@@ -3,27 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a0a0f">
+  <meta name="theme-color" content="#f4f2ec">
   <meta name="description" content="A living map of what students worldwide get wrong — and why. You are not alone in this mistake.">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <title>{% block title %}MistakeMap · You are not alone in this mistake{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
   <script src="{{ url_for('static', filename='motion.js') }}" defer></script>
-  <script type="module" src="{{ url_for('static', filename='scene.js') }}"></script>
 </head>
 <body>
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="paper-grain" aria-hidden="true"></div>
   <header class="site-header" id="site-header">
-    <a class="brand" href="{{ url_for('home') }}" aria-label="MistakeMap home"><span class="brand-mark">M</span><span>MistakeMap</span></a>
+    <a class="brand" href="{{ url_for('home') }}" aria-label="MistakeMap home"><span class="brand-mark">m.</span><span>MistakeMap</span></a>
     <nav aria-label="Main navigation">
-      <a href="{{ url_for('home') }}">Explore</a>
-      <a href="{{ url_for('about') }}">About</a>
-      <a class="nav-cta magnetic" href="{{ url_for('submit') }}">Share a mistake <span aria-hidden="true">↗</span></a>
+      <a href="{{ url_for('home') }}">Discover</a>
+      <a href="{{ url_for('about') }}">Our idea</a>
+      <a class="nav-cta" href="{{ url_for('submit') }}">Share a mistake <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
   <div id="route-bar" aria-hidden="true"></div>
@@ -31,8 +29,9 @@
   <main class="page-shell">
     <form class="site-search" action="{{ url_for('search') }}" method="get" role="search">
       <label class="visually-hidden" for="site-search-input">Search subject, topic, or question</label>
-      <input id="site-search-input" type="search" name="q" maxlength="100" placeholder="Search a subject, topic, or question…" value="{{ request.args.get('q', '') }}">
-      <button type="submit" aria-label="Search">⌕</button>
+      <span class="search-symbol" aria-hidden="true">⌕</span>
+      <input id="site-search-input" type="search" name="q" maxlength="100" placeholder="Search the map…" value="{{ request.args.get('q', '') }}">
+      <button type="submit" aria-label="Search">↗</button>
     </form>
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
@@ -41,7 +40,7 @@
     {% endwith %}
     {% block content %}{% endblock %}
   </main>
-  <footer class="site-footer"><span>© MistakeMap</span><span>Learning gets better when we learn from mistakes.</span></footer>
+  <footer class="site-footer"><a class="footer-brand" href="{{ url_for('home') }}">MistakeMap<span>.</span></a><span>Better learning begins with better questions.</span><span class="footer-note">BUILT FOR THE CURIOUS · 2026</span></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon" aria-hidden="true">✳</span><span class="toast-message"></span></div>
   <button class="back-top" id="back-top" type="button" aria-label="Back to top">↑</button>
 </body>

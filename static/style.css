@@ -178,3 +178,6 @@ h3{font-weight:600}
 @keyframes page-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @keyframes page-out{to{opacity:0}}
 .reveal-clip{clip-path:inset(0 0 0 0)}
+
+.field-error{animation:field-error-in .22s ease both}@keyframes field-error-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.field-error{animation:none}}

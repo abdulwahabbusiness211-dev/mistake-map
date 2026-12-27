@@ -22,3 +22,15 @@
 .mistake-card.will-reveal:nth-child(4){transition-delay:.21s}
 .button.is-pressed,.nav-cta.is-pressed{transform:scale(.975)}
 @media(prefers-reduced-motion:reduce){.will-reveal{opacity:1;transform:none;transition:none}}
+
+@media(max-width:520px){
+  .hero h1{font-size:clamp(2rem,10vw,3rem);letter-spacing:-.075em}
+  .site-header nav{gap:9px}
+  .nav-cta{gap:5px;padding:8px 9px;font-size:10px}
+}
+@media(max-width:360px){
+  .brand{gap:7px;font-size:14px}
+  .site-header{padding:0 12px}
+  .site-header nav{gap:7px}
+  .nav-cta{padding:8px 7px}
+}

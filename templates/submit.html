@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Share a mistake · MistakeMap{% endblock %}
+{% block content %}
+<section class="form-intro">
+  <p class="eyebrow"><span class="eyebrow-dot"></span> EVERY MISTAKE CAN TEACH US</p>
+  <h1>Share a common<br><span>mistake.</span></h1>
+  <p class="hero-copy">No name, no email. Just the mistake — and the thinking behind it.</p>
+</section>
+<form class="submission-form" method="post" action="{{ url_for('submit') }}">
+  <div class="form-section-title"><span>01</span><div><h2>The question</h2><p>Give the context so others can understand it.</p></div></div>
+  <div class="field">
+    <label for="subject">Subject <span>*</span></label>
+    <select id="subject" name="subject" required>
+      <option value="">Choose a subject</option>
+      {% for subject in subjects %}
+        <option value="{{ subject }}" {% if values and values.subject == subject %}selected{% endif %}>{{ subject|capitalize }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="topic">Topic <span>*</span></label>
+    <input id="topic" name="topic" maxlength="50" placeholder="e.g. fractions, photosynthesis, grammar" value="{{ values.topic if values else '' }}" required>
+    <small>Maximum 50 characters.</small>
+  </div>
+  <div class="field">
+    <label for="question_text">Question <span>*</span></label>
+    <textarea id="question_text" name="question_text" maxlength="500" rows="3" placeholder="Write the original question..." required>{{ values.question_text if values else '' }}</textarea>
+    <small>Maximum 500 characters.</small>
+  </div>
+  <div class="form-section-title spaced"><span>02</span><div><h2>The answers</h2><p>Show the common mistake and the correct answer.</p></div></div>
+  <div class="field">
+    <label for="wrong_answer">Wrong answer <span>*</span></label>
+    <textarea id="wrong_answer" name="wrong_answer" maxlength="200" rows="2" placeholder="What incorrect answer might a student give?" required>{{ values.wrong_answer if values else '' }}</textarea>
+    <small>Maximum 200 characters.</small>
+  </div>
+  <div class="field">
+    <label for="correct_answer">Correct answer <span>*</span></label>
+    <textarea id="correct_answer" name="correct_answer" maxlength="200" rows="2" placeholder="What is the correct answer?" required>{{ values.correct_answer if values else '' }}</textarea>
+    <small>Maximum 200 characters.</small>
+  </div>
+  <div class="field">
+    <label for="reasoning">Reasoning <span class="optional">(optional)</span></label>
+    <textarea id="reasoning" name="reasoning" maxlength="500" rows="3" placeholder="Why do you think someone might make this mistake?">{{ values.reasoning if values else '' }}</textarea>
+    <small>Maximum 500 characters.</small>
+  </div>
+  <div class="privacy-reminder"><span aria-hidden="true">◇</span><p><strong>Keep it anonymous.</strong> Do not submit personal information, names, email addresses, or links.</p></div>
+  <button class="button button-dark submit-button" type="submit">Share anonymously <span aria-hidden="true">↗</span></button>
+</form>
+{% endblock %}

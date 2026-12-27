@@ -1,5 +1,5 @@
 {% extends "base.html" %}
 {% block title %}Slow down · MistakeMap{% endblock %}
 {% block content %}
-<section class="error-state"><p class="eyebrow">429 · SUBMISSION LIMIT</p><h1>One step<br><span>at a time.</span></h1><p class="hero-copy">You've reached the limit of 10 submissions in one hour. Please wait a while before sharing another mistake.</p><a class="button button-dark" href="{{ url_for('home') }}">Back to explore <span aria-hidden="true">↗</span></a></section>
+<section class="error-state"><p class="eyebrow">429 · SUBMISSION LIMIT</p><h1>One step<br><span>at a time.</span></h1><p class="hero-copy">Too many submissions. Try again later. The limit is 10 submissions per hour.</p><a class="button button-dark" href="{{ url_for('home') }}">Back to explore <span aria-hidden="true">↗</span></a></section>
 {% endblock %}

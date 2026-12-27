@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Something went wrong · MistakeMap{% endblock %}
+{% block content %}
+<section class="error-state"><p class="eyebrow">500 · SERVER ERROR</p><h1>A small<br><span>setback.</span></h1><p class="hero-copy">Something went wrong on our side. Please try again in a little while.</p><a class="button button-dark" href="{{ url_for('home') }}">Back to explore <span aria-hidden="true">↗</span></a></section>
+{% endblock %}

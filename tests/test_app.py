@@ -11,7 +11,12 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setenv("DATABASE_PATH", str(database))
     mistakemap._submission_times.clear()
     application = mistakemap.create_app()
-    application.config.update(TESTING=True, SECRET_KEY="test-secret")
+    application.config.update(TESTING=True, PROPAGATE_EXCEPTIONS=False, SECRET_KEY="test-secret")
+
+    def trigger_test_error():
+        raise RuntimeError("intentional test exception")
+
+    application.add_url_rule("/__test-error", "test_error", trigger_test_error)
     with application.test_client() as test_client:
         yield test_client
     mistakemap._submission_times.clear()
@@ -127,3 +132,9 @@ def test_health_endpoint_returns_minimal_status(client):
 
 def test_about_page_loads(client):
     assert client.get("/about").status_code == 200
+
+
+def test_server_error_uses_friendly_page(client):
+    response = client.get("/__test-error")
+    assert response.status_code == 500
+    assert b"Something went wrong" in response.data

@@ -18,7 +18,7 @@ MAX_LENGTHS = {
     "correct_answer": 200,
     "reasoning": 500,
 }
-LINK_OR_EMAIL_RE = re.compile(r"(https?://|www\\.|@)", re.IGNORECASE)
+LINK_OR_EMAIL_RE = re.compile(r"(https?://|www\.|@)", re.IGNORECASE)
 RATE_LIMIT = 10
 RATE_WINDOW_SECONDS = 60 * 60
 _submission_times = defaultdict(deque)
@@ -27,14 +27,14 @@ _rate_limit_lock = threading.Lock()
 
 def clean_text(value: str) -> str:
     """Trim text and collapse repeated whitespace."""
-    return re.sub(r"\\s+", " ", (value or "").strip())
+    return re.sub(r"\s+", " ", (value or "").strip())
 
 
 def normalize_answer(text: str) -> str:
     """Normalize wrong answers for exact-match misconception grouping."""
     text = (text or "").lower().strip()
-    text = re.sub(r"[^\\w\\s]", "", text)
-    return re.sub(r"\\s+", " ", text)
+    text = re.sub(r"[^\w\s]", "", text)
+    return re.sub(r"\s+", " ", text)
 
 
 def get_db_path() -> Path:

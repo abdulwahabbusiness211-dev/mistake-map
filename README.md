@@ -68,12 +68,15 @@ Render's free service filesystem is ephemeral. SQLite data may reset after a res
 - [x] Topic links and responsive/accessibility additions
 
 ### Stage 3 — Testing and launch
-- [ ] Automated and manual acceptance tests
-- [ ] README demo script and final deployment review
-- [ ] Render deployment
+- [x] Automated acceptance test suite added (validation, submission, grouping, search, rate limit, escaping, privacy, and error pages)
+- [x] GitHub Actions workflow added to run pytest on pushes and pull requests
+- [x] Render Blueprint added with generated SECRET_KEY and /health check
+- [ ] Confirm automated workflow passes on GitHub
+- [ ] Manual mobile and browser acceptance review
+- [ ] Render deployment and live smoke test
 - [ ] 60-second demo recording
 
-## Demo script (60 seconds)
+### Stage 3 verification notes\nThe automated suite lives in `tests/test_app.py`. Run it locally with `pip install -r requirements.txt` followed by `pytest -q`. GitHub Actions runs the same suite for pushes to `main` and pull requests. The Render Blueprint is `render.yaml`; deployment is not considered complete until a live service passes the `/health` check and a manual smoke test.\n\n## Demo script (60 seconds)
 - 0–10s: “Students think mistakes are personal. They are not.”
 - 10–30s: Submit a mistake anonymously.
 - 30–50s: Open its topic page and show the top wrong answers with counts.

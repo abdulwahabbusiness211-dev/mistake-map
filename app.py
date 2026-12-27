@@ -83,8 +83,7 @@ def is_rate_limited(client_key: str, now: float | None = None) -> bool:
 def create_app():
     app = Flask(__name__)
     app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "mistakemap-local-development-key")
-    # Render sits behind one trusted reverse proxy; use its forwarded client IP
-    # for the in-memory limiter without ever persisting it.
+    # Trust one platform-forwarded client address for the in-memory limiter only.
     app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)
     init_db()
 

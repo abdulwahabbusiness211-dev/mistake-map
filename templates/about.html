@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}About & Privacy · MistakeMap{% endblock %}
+{% block content %}
+<section class="page-intro">
+  <p class="eyebrow"><span class="eyebrow-dot"></span> WHY WE MAP MISTAKES</p>
+  <h1>Learning starts<br>with <span>honesty.</span></h1>
+  <p class="hero-copy">MistakeMap is an anonymous misconception atlas. It helps students see that confusing questions and incorrect answers are shared learning experiences — not personal failures.</p>
+</section>
+<section class="section-block about-content">
+  <h2>What MistakeMap does</h2>
+  <p>Students can submit a question, a common wrong answer, the correct answer, and optional reasoning. MistakeMap groups exact normalized wrong-answer matches within each subject and topic, then displays the most frequently submitted misconceptions.</p>
+  <h2>Privacy by design</h2>
+  <ul>
+    <li>No accounts, names, or email addresses are requested.</li>
+    <li>IP addresses are used only as temporary in-memory rate-limit keys and are not stored in the database.</li>
+    <li>No external analytics, tracking, or image uploads.</li>
+    <li>Submission text rejects links and email addresses.</li>
+  </ul>
+  <div class="privacy-reminder"><span aria-hidden="true">◇</span><p><strong>Do not submit personal information.</strong> Keep names, contact details, school identifiers, and other private information out of every submission. If you are under 18, tell a parent or teacher about the project.</p></div>
+  <p class="muted-copy">MistakeMap's MVP uses exact text normalization, not AI or fuzzy matching. Answers that are worded differently may appear as separate groups.</p>
+</section>
+{% endblock %}

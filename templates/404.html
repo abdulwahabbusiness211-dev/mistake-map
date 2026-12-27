@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Page not found · MistakeMap{% endblock %}
+{% block content %}
+<section class="error-state"><p class="eyebrow">404 · NOT FOUND</p><h1>This page took<br>a <span>wrong turn.</span></h1><p class="hero-copy">We couldn't find that page or topic. Try searching for another subject.</p><a class="button button-dark" href="{{ url_for('home') }}">Back to explore <span aria-hidden="true">↗</span></a></section>
+{% endblock %}

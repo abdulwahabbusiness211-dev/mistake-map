@@ -3,23 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f6fa">
-  <meta name="description" content="A global map of common student misconceptions. You are not alone in this mistake.">
-  <title>{% block title %}MistakeMap{% endblock %}</title>
+  <meta name="theme-color" content="#0a0a0f">
+  <meta name="description" content="A living map of what students worldwide get wrong — and why. You are not alone in this mistake.">
+  <meta name="color-scheme" content="dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <title>{% block title %}MistakeMap · You are not alone in this mistake{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='motion.js') }}" defer></script>
+  <script type="module" src="{{ url_for('static', filename='scene.js') }}"></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="{{ url_for('home') }}" aria-label="MistakeMap home">
-      <span class="brand-mark">M</span><span>MistakeMap</span>
-    </a>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <header class="site-header" id="site-header">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="MistakeMap home"><span class="brand-mark">M</span><span>MistakeMap</span></a>
     <nav aria-label="Main navigation">
       <a href="{{ url_for('home') }}">Explore</a>
       <a href="{{ url_for('about') }}">About</a>
-      <a class="nav-cta" href="{{ url_for('submit') }}">Share a mistake <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta magnetic" href="{{ url_for('submit') }}">Share a mistake <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
+  <div id="route-bar" aria-hidden="true"></div>
+  <div id="scroll-progress" aria-hidden="true"></div>
   <main class="page-shell">
     <form class="site-search" action="{{ url_for('search') }}" method="get" role="search">
       <label class="visually-hidden" for="site-search-input">Search subject, topic, or question</label>
@@ -28,18 +36,13 @@
     </form>
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
-        <div class="flash-stack" role="status" aria-live="polite">
-          {% for category, message in messages %}
-            <p class="flash flash-{{ category }}">{{ message }}</p>
-          {% endfor %}
-        </div>
+        <div class="toast-stack-source" data-toast-messages='{{ messages|tojson|forceescape }}'></div>
       {% endif %}
     {% endwith %}
     {% block content %}{% endblock %}
   </main>
-  <footer class="site-footer">
-    <span>© MistakeMap</span>
-    <span>Learning gets better when we learn from mistakes.</span>
-  </footer>
+  <footer class="site-footer"><span>© MistakeMap</span><span>Learning gets better when we learn from mistakes.</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon" aria-hidden="true">✳</span><span class="toast-message"></span></div>
+  <button class="back-top" id="back-top" type="button" aria-label="Back to top">↑</button>
 </body>
 </html>

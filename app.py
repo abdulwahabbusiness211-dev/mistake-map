@@ -199,6 +199,11 @@ def create_app():
                 ).fetchall()
         return render_template("search.html", query=query, results=results)
 
+    @app.get("/health")
+    def health():
+        # Lightweight platform health check; no personal or database data returned.
+        return {"status": "ok"}, 200
+
     @app.get("/about")
     def about():
         return render_template("about.html")

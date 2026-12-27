@@ -40,7 +40,12 @@ def normalize_answer(text: str) -> str:
 
 def get_db_path() -> Path:
     configured = os.environ.get("DATABASE_PATH")
-    path = Path(configured) if configured else BASE_DIR / "instance" / "mistakemap.db"
+    if configured:
+        path = Path(configured)
+    elif os.environ.get("VERCEL"):
+        path = Path("/tmp/mistakemap.db")
+    else:
+        path = BASE_DIR / "instance" / "mistakemap.db"
     path.parent.mkdir(parents=True, exist_ok=True)
     return path
 
@@ -130,6 +135,7 @@ def create_app():
         # It is never persisted or exposed to the page.
         client_key = request.remote_addr or "unknown-client"
         if is_rate_limited(client_key):
+            flash("Too many submissions. Try again later.", "error")
             return render_template("429.html"), 429
 
         with get_db() as connection:
@@ -144,8 +150,7 @@ def create_app():
                     normalize_answer(values["wrong_answer"]),
                 ),
             )
-        flash("Thanks for sharing. Your mistake has been added anonymously.", "success")
-        return redirect(url_for("home"))
+        return redirect(url_for("home", submitted=1))
 
     @app.get("/topic/<subject>/<path:topic>")
     def topic(subject, topic):

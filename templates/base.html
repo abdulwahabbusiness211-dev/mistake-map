@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fa">
+  <meta name="description" content="A global map of common student misconceptions. You are not alone in this mistake.">
+  <title>{% block title %}MistakeMap{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="MistakeMap home">
+      <span class="brand-mark">M</span><span>MistakeMap</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="{{ url_for('home') }}">Explore</a>
+      <a class="nav-cta" href="{{ url_for('submit') }}">Share a mistake <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main class="page-shell">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack" role="status" aria-live="polite">
+          {% for category, message in messages %}
+            <p class="flash flash-{{ category }}">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <span>© MistakeMap</span>
+    <span>Learning gets better when we learn from mistakes.</span>
+  </footer>
+</body>
+</html>

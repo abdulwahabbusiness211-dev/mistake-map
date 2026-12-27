@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Latest mistakes · MistakeMap{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow"><span class="eyebrow-dot"></span> A GLOBAL MISCONCEPTION ATLAS</p>
+  <h1>You are not alone<br>in this <span>mistake.</span></h1>
+  <p class="hero-copy">Real wrong answers from students worldwide. Explore what others get wrong — and discover what we can learn together.</p>
+  <div class="hero-actions">
+    <a class="button button-dark" href="{{ url_for('submit') }}">Share a mistake <span aria-hidden="true">↗</span></a>
+    <a class="text-link" href="#latest">Explore recent mistakes <span aria-hidden="true">↓</span></a>
+  </div>
+  <div class="hero-note"><span class="note-icon">✳</span><span>Anonymous by design. No names, no emails, no accounts.</span></div>
+</section>
+
+<section class="section-block" id="latest">
+  <div class="section-heading">
+    <div><p class="eyebrow">THE COMMUNITY'S LEARNING TRAIL</p><h2>Latest mistakes</h2></div>
+    <span class="count-pill">{{ mistakes|length }} / 20 recent</span>
+  </div>
+  {% if mistakes %}
+    <div class="mistake-list">
+      {% for mistake in mistakes %}
+        <article class="mistake-card">
+          <div class="card-meta"><span class="subject-tag subject-{{ mistake.subject }}">{{ mistake.subject }}</span><span class="topic-label">{{ mistake.topic }}</span><span class="card-number">#{{ loop.index }}</span></div>
+          <h3>{{ mistake.question_text }}</h3>
+          <div class="answer-grid">
+            <div class="answer wrong"><span class="answer-label">COMMON WRONG ANSWER</span><p>{{ mistake.wrong_answer }}</p></div>
+            <div class="answer correct"><span class="answer-label">CORRECT ANSWER</span><p>{{ mistake.correct_answer }}</p></div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <span class="empty-symbol">✳</span>
+      <h3>No mistakes yet. Add the first one.</h3>
+      <p>Every useful discovery starts with a question. Share a mistake and help someone learn.</p>
+      <a class="button button-dark" href="{{ url_for('submit') }}">Add the first mistake <span aria-hidden="true">↗</span></a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

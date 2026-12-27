@@ -16,10 +16,16 @@
     </a>
     <nav aria-label="Main navigation">
       <a href="{{ url_for('home') }}">Explore</a>
+      <a href="{{ url_for('about') }}">About</a>
       <a class="nav-cta" href="{{ url_for('submit') }}">Share a mistake <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
   <main class="page-shell">
+    <form class="site-search" action="{{ url_for('search') }}" method="get" role="search">
+      <label class="visually-hidden" for="site-search-input">Search subject, topic, or question</label>
+      <input id="site-search-input" type="search" name="q" maxlength="100" placeholder="Search a subject, topic, or question…" value="{{ request.args.get('q', '') }}">
+      <button type="submit" aria-label="Search">⌕</button>
+    </form>
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
         <div class="flash-stack" role="status" aria-live="polite">

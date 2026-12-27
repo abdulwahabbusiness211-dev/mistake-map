@@ -8,6 +8,7 @@ from collections import defaultdict, deque
 from pathlib import Path
 
 from flask import Flask, flash, redirect, render_template, request, url_for
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 BASE_DIR = Path(__file__).resolve().parent
 SUBJECTS = ("math", "science", "english")
@@ -77,6 +78,9 @@ def is_rate_limited(client_key: str, now: float | None = None) -> bool:
 def create_app():
     app = Flask(__name__)
     app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "mistakemap-local-development-key")
+    # Render sits behind one trusted reverse proxy; use its forwarded client IP
+    # for the in-memory limiter without ever persisting it.
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)
     init_db()
 
     @app.get("/")
@@ -143,7 +147,7 @@ def create_app():
         flash("Thanks for sharing. Your mistake has been added anonymously.", "success")
         return redirect(url_for("home"))
 
-    @app.get("/topic/<subject>/<topic>")
+    @app.get("/topic/<subject>/<path:topic>")
     def topic(subject, topic):
         subject = clean_text(subject).lower()
         topic_name = clean_text(topic).lower()

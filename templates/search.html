@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Search · MistakeMap{% endblock %}
+{% block content %}
+<section class="page-intro compact-intro">
+  <p class="eyebrow"><span class="eyebrow-dot"></span> FIND A MISCONCEPTION</p>
+  <h1>Search <span>MistakeMap.</span></h1>
+  <p class="hero-copy">{% if query %}Results for “{{ query }}”.{% else %}Search by subject, topic, or question.{% endif %}</p>
+</section>
+<form class="search-panel" action="{{ url_for('search') }}" method="get" role="search">
+  <label class="visually-hidden" for="results-query">Search subject, topic, or question</label>
+  <input id="results-query" type="search" name="q" maxlength="100" value="{{ query }}" placeholder="Try fractions or photosynthesis…" required>
+  <button class="button button-dark" type="submit">Search <span aria-hidden="true">↗</span></button>
+</form>
+<section class="section-block">
+  {% if query %}
+    <div class="section-heading"><div><p class="eyebrow">SEARCH RESULTS</p><h2>{{ results|length }} result{% if results|length != 1 %}s{% endif %}</h2></div></div>
+    {% if results %}
+      <div class="mistake-list">
+        {% for mistake in results %}
+          <article class="mistake-card">
+            <div class="card-meta"><span class="subject-tag subject-{{ mistake.subject }}">{{ mistake.subject }}</span><a class="topic-label topic-link" href="{{ url_for('topic', subject=mistake.subject, topic=mistake.topic) }}">{{ mistake.topic }}</a></div>
+            <h3>{{ mistake.question_text }}</h3>
+            <div class="answer-grid">
+              <div class="answer wrong"><span class="answer-label">COMMON WRONG ANSWER</span><p>{{ mistake.wrong_answer }}</p></div>
+              <div class="answer correct"><span class="answer-label">CORRECT ANSWER</span><p>{{ mistake.correct_answer }}</p></div>
+            </div>
+            <a class="card-topic-link" href="{{ url_for('topic', subject=mistake.subject, topic=mistake.topic) }}">Explore this topic <span aria-hidden="true">↗</span></a>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><span class="empty-symbol">⌕</span><h3>No results. Try another topic.</h3><p>Try a shorter search term or a different subject.</p></div>
+    {% endif %}
+  {% else %}
+    <div class="empty-state"><span class="empty-symbol">⌕</span><h3>What are you curious about?</h3><p>Search by subject, topic, or a question to find shared misconceptions.</p></div>
+  {% endif %}
+</section>
+{% endblock %}

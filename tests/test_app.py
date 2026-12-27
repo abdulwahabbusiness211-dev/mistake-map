@@ -1,4 +1,3 @@
-import importlib
 import sqlite3
 
 import pytest
@@ -84,12 +83,12 @@ def test_invalid_submission_is_rejected(client, overrides):
 def test_topic_page_groups_normalized_wrong_answers(client):
     assert post_submission(client, payload(wrong_answer="1/2")).status_code == 302
     assert post_submission(
-        client, payload(wrong_answer="1 / 2"), ip="198.51.100.11"
+        client, payload(wrong_answer="1-2"), ip="198.51.100.11"
     ).status_code == 302
 
     page = client.get("/topic/math/fractions")
     assert page.status_code == 200
-    assert b"Top misconceptions" in page.data
+    assert b"Top 5 wrong answers" in page.data
     assert b"2" in page.data
 
 
